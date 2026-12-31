@@ -249,7 +249,12 @@
   <dialog class="photo-dialog" aria-labelledby="photo-title">
     <button class="close-photo" type="button" aria-label="Fermer l'aperçu">×</button>
     <h2 id="photo-title">Aperçu du tissu</h2>
-    <img class="photo-preview" src="" alt="">
+    <span class="photo-counter" aria-live="polite"></span>
+    <div class="photo-viewer">
+      <button class="photo-nav photo-prev" type="button" aria-label="Photo précédente">‹</button>
+      <img class="photo-preview" src="" alt="">
+      <button class="photo-nav photo-next" type="button" aria-label="Photo suivante">›</button>
+    </div>
   </dialog>
 
   <dialog class="cart-dialog" aria-labelledby="cart-title">

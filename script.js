@@ -10,6 +10,9 @@ const photoDialog = document.querySelector(".photo-dialog");
 const photoPreview = document.querySelector(".photo-preview");
 const photoTitle = document.querySelector("#photo-title");
 const closePhoto = document.querySelector(".close-photo");
+const photoCounter = document.querySelector(".photo-counter");
+const photoPrevious = document.querySelector(".photo-prev");
+const photoNext = document.querySelector(".photo-next");
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -92,7 +95,20 @@ const formatMeters = (meters) => Number.isInteger(meters)
   ? String(meters)
   : meters.toFixed(1).replace(/\.0$/, "");
 
-document.querySelectorAll(".product-card").forEach((card) => {
+const productCards = [...document.querySelectorAll(".product-card")];
+let photoIndex = 0;
+
+function showPhoto(index) {
+  photoIndex = (index + productCards.length) % productCards.length;
+  const card = productCards[photoIndex];
+  const photo = card.querySelector(".product-photo");
+  photoPreview.src = photo.src;
+  photoPreview.alt = photo.alt;
+  photoTitle.textContent = card.dataset.name;
+  photoCounter.textContent = `${photoIndex + 1} / ${productCards.length}`;
+}
+
+productCards.forEach((card, index) => {
   const stock = card.querySelector(".product-stock");
   const meterControl = document.createElement("label");
   meterControl.className = "meter-control";
@@ -105,9 +121,7 @@ document.querySelectorAll(".product-card").forEach((card) => {
   photo.setAttribute("aria-label", `Afficher le ${card.dataset.name} en grand`);
 
   const openPhoto = () => {
-    photoPreview.src = photo.src;
-    photoPreview.alt = photo.alt;
-    photoTitle.textContent = card.dataset.name;
+    showPhoto(index);
     document.body.style.overflow = "hidden";
     photoDialog.showModal();
   };
@@ -122,6 +136,24 @@ document.querySelectorAll(".product-card").forEach((card) => {
 });
 
 closePhoto.addEventListener("click", () => photoDialog.close());
+photoPrevious.addEventListener("click", () => showPhoto(photoIndex - 1));
+photoNext.addEventListener("click", () => showPhoto(photoIndex + 1));
+
+photoDialog.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") showPhoto(photoIndex - 1);
+  if (event.key === "ArrowRight") showPhoto(photoIndex + 1);
+});
+
+let touchStartX = 0;
+photoDialog.addEventListener("touchstart", (event) => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+photoDialog.addEventListener("touchend", (event) => {
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(distance) < 45) return;
+  showPhoto(photoIndex + (distance < 0 ? 1 : -1));
+}, { passive: true });
+
 photoDialog.addEventListener("click", (event) => {
   if (event.target === photoDialog) photoDialog.close();
 });
