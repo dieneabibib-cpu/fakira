@@ -108,6 +108,7 @@ document.querySelectorAll(".product-card").forEach((card) => {
     photoPreview.src = photo.src;
     photoPreview.alt = photo.alt;
     photoTitle.textContent = card.dataset.name;
+    document.body.style.overflow = "hidden";
     photoDialog.showModal();
   };
 
@@ -123,6 +124,9 @@ document.querySelectorAll(".product-card").forEach((card) => {
 closePhoto.addEventListener("click", () => photoDialog.close());
 photoDialog.addEventListener("click", (event) => {
   if (event.target === photoDialog) photoDialog.close();
+});
+photoDialog.addEventListener("close", () => {
+  document.body.style.overflow = "";
 });
 
 function renderCart() {

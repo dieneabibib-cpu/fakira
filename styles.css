@@ -580,6 +580,37 @@ h1, h2 { font-weight: 600; letter-spacing: -.025em; }
 }
 
 @media (max-width: 640px) {
+  .photo-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 14px;
+    border-radius: 0;
+  }
+
+  .photo-dialog h2 {
+    max-width: calc(100% - 54px);
+    margin: 2px 54px 10px 0;
+    overflow: hidden;
+    font-size: 17px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .close-photo {
+    top: 9px;
+    right: 10px;
+  }
+
+  .photo-preview {
+    height: calc(100dvh - 56px);
+    max-height: none;
+  }
+
   .main-nav {
     box-shadow: 0 16px 30px rgba(0, 0, 0, .18);
   }
