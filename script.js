@@ -6,6 +6,10 @@ const cartCount = document.querySelector(".cart-count");
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 const cartToast = document.querySelector(".cart-toast");
+const photoDialog = document.querySelector(".photo-dialog");
+const photoPreview = document.querySelector(".photo-preview");
+const photoTitle = document.querySelector("#photo-title");
+const closePhoto = document.querySelector(".close-photo");
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -94,6 +98,31 @@ document.querySelectorAll(".product-card").forEach((card) => {
   meterControl.className = "meter-control";
   meterControl.innerHTML = '<span>Choisir le métrage</span><span class="meter-select-wrap"><select aria-label="Nombre de mètres"><option value="0.5">0,5 m</option><option value="1">1 m</option><option value="1.5">1,5 m</option><option value="2">2 m</option><option value="2.5">2,5 m</option><option value="3">3 m</option><option value="3.5">3,5 m</option><option value="4">4 m</option><option value="4.5">4,5 m</option><option value="5">5 m</option><option value="5.5">5,5 m</option><option value="6" selected>6 m</option></select></span>';
   stock.before(meterControl);
+
+  const photo = card.querySelector(".product-photo");
+  photo.tabIndex = 0;
+  photo.setAttribute("role", "button");
+  photo.setAttribute("aria-label", `Afficher le ${card.dataset.name} en grand`);
+
+  const openPhoto = () => {
+    photoPreview.src = photo.src;
+    photoPreview.alt = photo.alt;
+    photoTitle.textContent = card.dataset.name;
+    photoDialog.showModal();
+  };
+
+  photo.addEventListener("click", openPhoto);
+  photo.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openPhoto();
+    }
+  });
+});
+
+closePhoto.addEventListener("click", () => photoDialog.close());
+photoDialog.addEventListener("click", (event) => {
+  if (event.target === photoDialog) photoDialog.close();
 });
 
 function renderCart() {
