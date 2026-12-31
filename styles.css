@@ -613,6 +613,7 @@ h1, h2 { font-weight: 600; letter-spacing: -.025em; }
     position: fixed;
     inset: 0;
     width: 100vw;
+    height: 100vh;
     height: 100dvh;
     max-width: none;
     max-height: none;
@@ -621,9 +622,15 @@ h1, h2 { font-weight: 600; letter-spacing: -.025em; }
     border-radius: 0;
   }
 
+  .photo-dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+
   .photo-dialog h2 {
     max-width: calc(100% - 54px);
-    margin: 2px 54px 10px 0;
+    margin: 2px 54px 0 0;
     overflow: hidden;
     font-size: 17px;
     text-overflow: ellipsis;
@@ -636,12 +643,14 @@ h1, h2 { font-weight: 600; letter-spacing: -.025em; }
   }
 
   .photo-preview {
-    height: calc(100dvh - 56px);
+    height: 100%;
+    min-height: 0;
     max-height: none;
   }
 
   .photo-viewer {
     display: block;
+    min-height: 0;
   }
 
   .photo-nav {
