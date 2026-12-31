@@ -19,8 +19,8 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 try {
   const savedCart = JSON.parse(localStorage.getItem("fakira-cart") || "{}");
   Object.entries(savedCart).forEach(([name, quantity]) => {
-    if (typeof quantity === "number" && quantity >= 0.5 && quantity <= 6) {
-      cart.set(name, { quantity });
+    if (typeof quantity === "number" && quantity > 0 && quantity <= 6) {
+      cart.set(name, { quantity: 6 });
     }
   });
 } catch {
@@ -110,9 +110,10 @@ function showPhoto(index) {
 
 productCards.forEach((card, index) => {
   const stock = card.querySelector(".product-stock");
-  const meterControl = document.createElement("label");
+  const meterControl = document.createElement("div");
   meterControl.className = "meter-control";
-  meterControl.innerHTML = '<span>Choisir le métrage</span><span class="meter-select-wrap"><select aria-label="Nombre de mètres"><option value="0.5">0,5 m</option><option value="1">1 m</option><option value="1.5">1,5 m</option><option value="2">2 m</option><option value="2.5">2,5 m</option><option value="3">3 m</option><option value="3.5">3,5 m</option><option value="4">4 m</option><option value="4.5">4,5 m</option><option value="5">5 m</option><option value="5.5">5,5 m</option><option value="6" selected>6 m</option></select></span>';
+  meterControl.innerHTML = "<span>Longueur fixe</span><strong>6 m</strong>";
+  stock.textContent = "Prix sur demande";
   stock.before(meterControl);
 
   const photo = card.querySelector(".product-photo");
@@ -180,32 +181,24 @@ function renderCart() {
 
     const controls = document.createElement("span");
     controls.className = "quantity-control";
-    const decrement = document.createElement("button");
-    decrement.type = "button";
-    decrement.textContent = "−";
-    decrement.setAttribute("aria-label", `Retirer 0,5 m de ${name}`);
-    decrement.addEventListener("click", () => updateQuantity(name, -0.5));
     const quantity = document.createElement("span");
-    quantity.textContent = `${formatMeters(item.quantity)} m`;
+    quantity.textContent = "6 m";
     quantity.className = "cart-meter-value";
-    const increment = document.createElement("button");
-    increment.type = "button";
-    increment.textContent = "+";
-    increment.setAttribute("aria-label", `Ajouter 0,5 m de ${name}`);
-    increment.addEventListener("click", () => updateQuantity(name, 0.5));
-    increment.disabled = item.quantity >= 6;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", `Retirer ${name} de la sélection`);
+    remove.addEventListener("click", () => removeFromCart(name));
 
-    controls.append(decrement, quantity, increment);
+    controls.append(quantity, remove);
     row.append(label, controls);
     cartItems.append(row);
   });
 }
 
-function updateQuantity(name, change) {
-  const item = cart.get(name);
-  if (!item) return;
-  item.quantity = Math.min(6, Math.max(0, item.quantity + change));
-  if (item.quantity < 0.5) cart.delete(name);
+function removeFromCart(name) {
+  if (!cart.has(name)) return;
+  cart.delete(name);
   renderCart();
 }
 
@@ -213,16 +206,17 @@ document.querySelectorAll(".add-button").forEach((button) => {
   button.addEventListener("click", () => {
     const card = button.closest(".product-card");
     const name = card.dataset.name;
-    const selectedMeters = Number(card.querySelector(".meter-control select").value);
-    const item = cart.get(name);
-    if (item) item.quantity = Math.min(6, item.quantity + selectedMeters);
-    else cart.set(name, { quantity: selectedMeters });
+    const alreadySelected = cart.has(name);
+    if (!alreadySelected) cart.set(name, { quantity: 6 });
     renderCart();
     button.classList.add("added");
     window.setTimeout(() => button.classList.remove("added"), 550);
     cartCount.classList.remove("bump");
     void cartCount.offsetWidth;
     cartCount.classList.add("bump");
+    cartToast.querySelector("span").textContent = alreadySelected
+      ? "Ce modèle est déjà dans votre sélection"
+      : "Tissu ajouté à votre sélection";
     cartToast.classList.add("visible");
     window.clearTimeout(cartToast.hideTimer);
     cartToast.hideTimer = window.setTimeout(() => cartToast.classList.remove("visible"), 2200);

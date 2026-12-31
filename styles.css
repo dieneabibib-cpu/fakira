@@ -156,10 +156,9 @@ h1 em, h2 em { color: var(--green); font-weight: 500; }
 .cart-row-name { font-family: var(--serif); font-size: 15px; }
 .quantity-control { display: flex; align-items: center; gap: 10px; }
 .quantity-control button { width: 25px; height: 25px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
-.quantity-control button:disabled { cursor: not-allowed; opacity: .35; }
 .cart-meter-value { min-width: 38px; text-align: center; }
 .meter-control { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 8px; color: var(--muted); font-size: 10px; font-weight: 600; }
-.meter-select-wrap select { height: 34px; min-width: 82px; padding: 0 27px 0 10px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+.meter-control strong { color: var(--ink); font-size: 12px; }
 .cart-empty { padding: 22px 0; color: var(--muted); font-size: 12px; line-height: 1.8; text-align: center; }
 .order-form { display: none; padding-top: 17px; }
 .cart-dialog.has-items .order-form { display: grid; gap: 13px; }
